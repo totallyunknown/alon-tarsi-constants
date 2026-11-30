@@ -1,0 +1,16 @@
+% Figure: exponent of 2 in L_n^e - L_n^o compared with binom(n,2), even n <= 16 (Section 5).
+\begin{tikzpicture}[font=\footnotesize, x=0.62cm, y=0.042cm]
+  \draw[thin, -{Stealth[length=1.6mm]}] (1,0) -- (17,0) node[right] {$n$};
+  \draw[thin, -{Stealth[length=1.6mm]}] (1,0) -- (1,132);
+  \foreach \y in {0,40,80,120} {\draw[thin] (0.85,\y) -- (1,\y) node[left=2pt] {$\y$};}
+  \foreach \x in {2,4,...,16} {\draw[thin] (\x,0) -- (\x,-2) node[below] {$\x$};}
+  \draw[thin, gray] (2,1) -- (4,6) -- (6,15) -- (8,28) -- (10,45) -- (12,66) -- (14,91) -- (16,120);
+  \foreach \x/\y in {2/1, 4/6, 6/15, 8/28, 10/45, 12/66, 14/91, 16/120} {\draw[gray, fill=white] (\x,\y) circle (2.2pt);}
+  \foreach \x/\y in {2/1, 4/6, 6/15, 8/28, 10/48, 12/66, 14/96, 16/120} {\fill (\x,\y) circle (1.4pt);}
+  \node[left, font=\scriptsize] at (9.7,52) {$48 = \binom{10}{2} + 3$};
+  \node[left, font=\scriptsize] at (13.7,101) {$96 = \binom{14}{2} + 5$};
+  \draw[gray, fill=white] (1.8,124) circle (2.2pt);
+  \node[right, font=\scriptsize] at (2.0,124) {$\binom n2$};
+  \fill (1.8,113) circle (1.4pt);
+  \node[right, font=\scriptsize] at (2.0,113) {exponent of $2$ in $L_n^e - L_n^o$};
+\end{tikzpicture}

@@ -1,0 +1,103 @@
+\section{Introduction}\label{sec:1}
+
+The \emph{sign} of a Latin square of order $n$ is the product of the signs of its $n$ rows and its $n$ columns, each read
+as a permutation. A Latin square is \emph{even} if its sign is $+1$ and \emph{odd} otherwise, and $L_n^e$ and $L_n^o$
+are the numbers of even and odd Latin squares of order $n$. Alon and Tarsi \cite{AT} conjectured that $L_n^e \ne L_n^o$
+for every even $n$; the survey of Friedman and McGuinness \cite{FM} describes its many equivalent forms and
+consequences. For odd $n \ge 3$ the two numbers are always equal, and Zappa \cite{Zappa} extended the conjecture to all $n$. A
+Latin square is \emph{unipotent} if all entries on its main diagonal are equal. Following Zappa \cite{Zappa} and Drisko
+\cite[(1)]{Drisko98}, the \emph{Alon--Tarsi constant} is
+\[
+  \AT(n) = \frac{\mathrm{fdels}(n) - \mathrm{fdols}(n)}{(n-1)!},
+\]
+where $\mathrm{fdels}(n)$ and $\mathrm{fdols}(n)$ count the even and odd unipotent Latin squares of order $n$ whose
+diagonal symbol is one fixed symbol. For even $n$ one has $L_n^e - L_n^o = n!\,(n-1)!\,\AT(n)$
+\cite[(2)]{Drisko98}, so the Alon--Tarsi conjecture says $\AT(n) \ne 0$ for even $n$, and Zappa's extended conjecture
+says $\AT(n) \ne 0$ for all $n$.
+
+The conjecture is known for $n = p+1$ (Drisko \cite{Drisko97}) and $n = p-1$ (Glynn \cite{Glynn}) with $p$ an odd prime,
+and the extended conjecture for $n = p$ (Drisko \cite{Drisko98}). Drisko also derived further orders from Zappa's
+argument that passes from $n$ to $2n$, but Glynn \cite{Glynn} found a gap in that argument (see also
+\cite[p.~7]{SW12}). In each case the proof determines the number modulo a power of $p$, which is enough to show that it
+is nonzero, but says little about its actual size. Exact values are known only for small $n$. Janssen's counts of
+reduced Latin squares \cite[Table~I]{Janssen} give $\AT(n)$ for $n = 2, 4, 6, 8$, and Zappa lists the values for
+$n \le 8$, from Marini and Pirillo \cite[Section~5.2]{Zappa} (see also \cite[p.~7]{SW12}). Stones and Wanless gave
+$\AT(9)$ as the difference between the numbers of row-even and row-odd reduced Latin squares of order $9$
+\cite[p.~7 and Table~3]{SW12}. Berndsen \cite[Table~2.2]{Berndsen} computed $\AT(9)$ and $\AT(10)$ in 2012, by a
+signed version of the recursion of McKay and Rogoyski for the number of Latin squares \cite[Sections~2.6.2
+and~2.7]{Berndsen}. The sequence is \href{https://oeis.org/A065711}{A065711} in the OEIS \cite{OEIS}, and there it ends at $n = 10$.
+
+The conjecture also has algebraic forms. Zappa \cite{Zappa} expressed it through the Cayley determinant of the
+determinant tensor, Huang and Rota \cite{HR} related it to straightening coefficients, and Kumar and Landsberg
+\cite{KL} showed that for even $n$ it is equivalent to the non-vanishing of an integral over $\mathrm{SU}(n)$ and to a
+special case of a conjecture of Hadamard and Howe on plethysms. These forms have been used to prove equivalences; I am
+not aware of their use for computing $\AT(n)$. The method of this paper is such a use: it evaluates the relevant
+coefficient through Schur functors, on spaces whose dimensions are plethysm coefficients (Remark~\ref{rem:plethysm}).
+
+The aim of this paper is to extend the sequence by six terms.
+
+\begin{theorem}\label{thm:1.1}
+For $11 \le n \le 16$ the Alon--Tarsi constant $\AT(n)$ has the value given in Table~\ref{tab:all}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{rrl}
+\toprule
+$n$ & $\AT(n)$ & source \\
+\midrule
+$2$ & $1$ & \cite{Janssen, Zappa} \\
+$3$ & $-1$ & \cite{Zappa} \\
+$4$ & $4$ & \cite{Janssen, Zappa} \\
+$5$ & $-24$ & \cite{Zappa} \\
+$6$ & $2304$ & \cite{Janssen, Zappa} \\
+$7$ & $368640$ & \cite{Zappa} \\
+$8$ & $6210846720$ & \cite{Janssen, Zappa} \\
+$9$ & $2086844497920$ & \cite{SW12, Berndsen} \\
+$10$ & $27369126116720640000$ & \cite{Berndsen} \\
+$11$ & $9904985329671708711321600$ & this paper \\
+$12$ & $10643344143791234193695528976384000$ & this paper \\
+$13$ & $-73133376277649894424387922335746752512000$ & this paper \\
+$14$ & $24040533935192477180932610082418587721375363891200000$ & this paper \\
+$15$ & $-3995849544144290115745505286477796810240248915853049856000000$ & this paper \\
+$16$ & $10226392768122068896613190789663904510054769039698648521737239787470848000000$ & this paper \\
+\bottomrule
+\end{tabular}
+\caption{The Alon--Tarsi constants $\AT(n)$ for $2 \le n \le 16$. The values for $n \le 10$ are those of the OEIS
+sequence \href{https://oeis.org/A065711}{A065711} \cite{OEIS}, with the sources discussed above; the values for
+$11 \le n \le 16$ are Theorem~\ref{thm:1.1}. Prime factorisations are in Table~\ref{tab:fact}.}
+\label{tab:all}
+\end{table}
+
+The proof of the theorem is an exact computer calculation. That these six numbers are nonzero was known before: for
+$n = 11, 12, 13, 14$ by Drisko's theorems with $p = 11$ and $p = 13$, for $n = 16$ by Glynn's theorem with $p = 17$, and
+for $n = 15$ from Berndsen's congruence for $\AT(p+2)$ with $p = 13$ (Section~\ref{sec:checks}). The new results are
+the exact values. For even $n$ they give the differences $L_n^e - L_n^o = n!\,(n-1)!\,\AT(n)$ for $n = 12, 14, 16$,
+and with a theorem of Aharoni and Loebl the differences between the numbers of even and odd reduced Latin squares of
+orders $13$, $15$ and $17$ (Corollary~\ref{cor:reduced}).
+
+The method computes the coefficient of a monomial in a power of the determinant. Write
+\[
+  c_r(M) = [x^M] \det(X)^r
+\]
+for the coefficient of the monomial $\prod_{i,j} x_{ij}^{M_{ij}}$ in the $r$-th power of the determinant of a $k \times
+k$ matrix $X$ of indeterminates, where $M$ is a $k \times k$ matrix of nonnegative integers. Up to sign and a factorial,
+$\AT(n)$ is $c_{n-1}(J_n - I_n)$, and for even $n$ also $c_n(J_n)$ (Lemma~\ref{lem:at}). The key idea is to split $X$
+into four blocks. The Schur complement turns $\det(X)^r$, up to powers of the determinants of the two diagonal blocks, into a power
+of $\det(I - Y)$ for a product $Y$ of the four blocks and two inverses, and the dual Cauchy identity expands this power over partitions $\nu$. Each term is the trace
+of a product of four linear maps, one for each block, acting on Schur modules. Since every variable of the two off-diagonal blocks has
+exponent $1$, only the parts of these maps on small subspaces fixed by permutations survive. The computation therefore
+splits into independent pieces, one for each partition, and these pieces are small enough to be computed modulo primes
+with dense linear algebra. For even $n$ the two descriptions of $\AT(n)$ lead to two formulas in the same traces. The
+second one needs only the partitions with at most $n-1$ columns, which made $n = 16$ feasible.
+
+Section~\ref{sec:2} recalls how $\AT(n)$ is a coefficient of a power of the determinant and proves the divisibility
+and the bounds used for the Chinese remainder theorem. Section~\ref{sec:block} proves the block trace formula and its two even forms.
+Section~\ref{sec:comp} describes the evaluation of the traces and the runs. Section~\ref{sec:checks} lists the checks
+against the literature, gives the consequences for reduced squares and remarks on the arithmetic of the values.
+Section~\ref{sec:conclusion} discusses the signs of the block traces and open questions.
+Appendix~\ref{sec:algo} states the formulas that the reference kernel of the program evaluates.
+
+Throughout, $J_k$ is the $k \times k$ all-ones matrix, $I_k$ the identity matrix, and $P_\pi$ the matrix of a
+permutation $\pi$, with entries $1$ in the cells $(i, \pi(i))$.

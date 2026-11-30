@@ -1,0 +1,9 @@
+# internal records, not published
+notes.md
+lean-status.md
+
+# build outputs
+code/build/
+paper/build/
+lean/.lake/
+.DS_Store

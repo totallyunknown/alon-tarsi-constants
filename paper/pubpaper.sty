@@ -1,0 +1,59 @@
+% Preamble of the paper, loaded from main.tex with \usepackage{pubpaper}.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pubpaper}[2026/10/12 preamble of the paper]
+
+% Option colorlinks: visible coloured links (dark blue for references and URLs, dark green for citations).
+% Without it the links are clickable but hidden (hidelinks).
+\newif\ifpub@colorlinks
+\DeclareOption{colorlinks}{\pub@colorlinkstrue}
+\ProcessOptions\relax
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[margin=1.1in]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{booktabs,array}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{xurl}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{bookmark}
+\ifpub@colorlinks
+  \definecolor{publink}{rgb}{0.10,0.20,0.55}
+  \definecolor{pubcite}{rgb}{0.00,0.40,0.20}
+  \hypersetup{colorlinks=true,linkcolor=publink,urlcolor=publink,citecolor=pubcite,linktoc=page}
+\fi
+
+% Theorem-like environments share one counter per section, so that
+% "Theorem 1.1, Proposition 1.2, Corollary 1.4, Lemma 3.1" come out as in the Markdown drafts.
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% Common notation.
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\rank}{rank}
+
+% Placeholder for unfinished parts (visible in red in the PDF; remove all before sending).
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% Lean declaration names in the text.
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\setlength{\emergencystretch}{1em}
+\endinput

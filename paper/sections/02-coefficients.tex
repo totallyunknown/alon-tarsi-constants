@@ -1,0 +1,248 @@
+\section{Coefficients of determinant powers}\label{sec:2}
+
+\subsection{Latin squares as coefficients}
+
+Expanding each of the $r$ factors of $\det(X)^r$ into permutations gives
+\begin{equation}\label{eq:2.1}
+  c_r(M) = \sum_{(\tau_1, \dots, \tau_r)} \sgn\tau_1 \cdots \sgn\tau_r ,
+\end{equation}
+the sum over the ordered $r$-tuples of permutations with $P_{\tau_1} + \dots + P_{\tau_r} = M$. An ordered
+decomposition $(P_1, \dots, P_n)$ of $J_n$ into permutation matrices is the same thing as a Latin square of order $n$
+with symbol $s$ in the cells of $P_s$. Then $P_s$ is the matrix of the \emph{symbol permutation} of $s$, which maps
+each row to the column where $s$ occurs. Janssen's identity \cite[Theorem~3.2]{Janssen} (see also
+\cite[Proposition~2]{Wanless04}) says that the product of the signs of the rows, the columns and the symbol
+permutations of a Latin square of order $n$ is $(-1)^{\binom n2}$ (Janssen writes $(-1)^{\lfloor n/2 \rfloor}$, which
+is the same sign). Hence the sign of a Latin square in the sense of Section~\ref{sec:1} is $(-1)^{\binom n2}$ times the
+product of the signs of its symbol permutations.
+
+\begin{lemma}\label{lem:at}
+\begin{enumerate}[label=(\arabic*)]
+\item $c_{n-1}(J_n - I_n) = (-1)^{\binom n2}\,(n-1)!\,\AT(n)$ for every $n \ge 2$.
+\item $c_n(J_n) = (-1)^{\binom n2}\,n!\,(n-1)!\,\AT(n)$ for every even $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By \eqref{eq:2.1}, $c_{n-1}(J_n - I_n)$ is the sum over the ordered decompositions $(P_2, \dots, P_n)$ of $J_n - I_n$
+of the product of their signs. Adding $P_1 = I_n$, whose sign is $+1$, these are the Latin squares with all diagonal
+entries equal to $1$, counted with the product of the signs of their symbol permutations. By Janssen's identity this
+is $(-1)^{\binom n2}(\mathrm{fdels}(n) - \mathrm{fdols}(n))$, where the fixed diagonal symbol is $1$.
+
+(2) Let $(P_1, \dots, P_n)$ be a decomposition of $J_n$ and $P_1 = P_\pi$. Multiplying every $P_s$ on the right by
+$P_\pi^{-1}$ gives a decomposition with first matrix $I_n$ and changes the product of the signs by $(\sgn\pi)^n = 1$.
+For each of the $n!$ permutations $\pi$ this is a bijection between the decompositions with $P_1 = P_\pi$ and those with
+$P_1 = I_n$, and the latter give $c_{n-1}(J_n - I_n)$. Part (1) completes the proof.
+\end{proof}
+
+Part (2) is Zappa's reduction to unipotent squares. For odd $n \ge 3$ the number $c_n(J_n)$ vanishes: swapping two
+columns maps the decompositions of $J_n$ bijectively to themselves and multiplies each term of \eqref{eq:2.1} by
+$(-1)^n = -1$. Odd orders therefore have to be computed through part (1).
+
+\subsection{Divisibility}
+
+The values are recovered from their residues modulo several primes. A known divisor of $\AT(n)$ reduces the number of
+primes that are needed, and for $n = 15, 16$ it is needed. The divisor comes from a recursion that removes one row and
+one column of $M$ and whose weights are explicit integers.
+
+\begin{lemma}\label{lem:rec}
+Let $k \ge 2$, $r \ge 1$, and let $M$ be a $k \times k$ matrix of nonnegative integers with all row and column sums
+equal to $r$. Choose a cell $(u, v)$, put $e = r - M_{uv}$, let $B$ be the $(k-1) \times (k-1)$ matrix obtained from $M$
+by deleting row $u$ and column $v$, let $\alpha$ be row $u$ of $M$ without the entry in column $v$, and let $\beta$ be
+column $v$ of $M$ without the entry in row $u$. Then
+\[
+  c_r(M) = (-1)^{r(u+v) + e} \sum_{T} \Bigl(\prod_{i,j} \binom{B_{ij} + T_{ij}}{T_{ij}}\Bigr)\, c_r(B + T),
+\]
+where $T$ runs over the $(k-1) \times (k-1)$ matrices of nonnegative integers with row sums $\beta$ and column sums
+$\alpha$. Every $B + T$ has all row and column sums equal to $r$. For $k = 1$ one has $c_r((r)) = 1$.
+\end{lemma}
+
+\begin{proof}
+Moving row $u$ and column $v$ to the front by cyclic shifts multiplies the determinant by $(-1)^{u+v}$, so $\det(X)^r$ is
+multiplied by $(-1)^{r(u+v)}$, and it suffices to treat the cell $(1,1)$. Write
+\[
+  X = \begin{pmatrix} z & a^{\mathsf T} \\ b & Y \end{pmatrix}
+\]
+with a scalar $z = x_{11}$, column vectors $a$ and $b$ of length $k-1$, and a $(k-1) \times (k-1)$ block $Y$. Expanding
+along the first row and the first column gives $\det X = z \det Y - a^{\mathsf T} \operatorname{adj}(Y)\, b$. Let
+$\mathcal L = \sum_{i,j} b_i a_j\, \partial/\partial y_{ij}$. Since $\det(Y + t\, b a^{\mathsf T}) = \det Y + t\,
+a^{\mathsf T}\operatorname{adj}(Y)\, b$ is linear in $t$, one has $\mathcal L \det Y = a^{\mathsf T}
+\operatorname{adj}(Y)\, b$ and $\mathcal L^2 \det Y = 0$. Hence $\mathcal L^e (\det Y)^r = r(r-1)\cdots(r-e+1)\,(\det
+Y)^{r-e} (a^{\mathsf T}\operatorname{adj}(Y)\, b)^e$, and the binomial theorem gives
+\[
+  [z^{r-e}] \det(X)^r = \binom re (-1)^e (\det Y)^{r-e} (a^{\mathsf T}\operatorname{adj}(Y)\, b)^e
+  = (-1)^e \frac{\mathcal L^e}{e!} (\det Y)^r .
+\]
+The operators $b_i a_j\,\partial/\partial y_{ij}$ commute, so $\mathcal L^e/e! = \sum_T \prod_{i,j} (b_i
+a_j)^{T_{ij}} \partial^{T_{ij}}/\partial y_{ij}^{T_{ij}} / T_{ij}!$, the sum over the matrices $T$ of nonnegative integers
+with entry sum $e$. Applied to a monomial $y^C$, the term of $T$ gives $\prod_{i,j} \binom{C_{ij}}{T_{ij}}\, a^{\alpha'}
+b^{\beta'} y^{C - T}$, where $\beta'$ and $\alpha'$ are the row and column sums of $T$. The coefficient of $z^{M_{11}}
+a^\alpha b^\beta y^B$ therefore collects exactly the matrices $T$ with row sums $\beta$ and column sums $\alpha$, with
+$C = B + T$ and the weight $\prod \binom{B_{ij} + T_{ij}}{T_{ij}}$. The row sums of $B + T$ are $(r - \beta_i) + \beta_i
+= r$, and the column sums are $r$ in the same way. For $k = 1$, $\det(X)^r = x_{11}^r$.
+\end{proof}
+
+Write $M! = \prod_{i,j} M_{ij}!$ and $v_p(x)$ for the exponent of the largest power of a prime $p$ that divides an
+integer $x$, with $v_p(0) = +\infty$. For
+$r \ge 0$ and $k \ge 1$ let $\mu_p(r, k)$ be the least value of $v_p(x_1!\cdots x_k!)$ over all nonnegative integers
+$x_1, \dots, x_k$ with sum $r$. This minimum has a closed form.
+
+\begin{lemma}\label{lem:factmin}
+$\mu_p(r,k) = \sum_{h \ge 1} \max\bigl(\lfloor (r+k-1)/p^h \rfloor - k + 1,\, 0\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Lowering a positive argument by one does not increase $v_p(x!)$, so $\mu_p(r,k)$ is nondecreasing in $r$. Write
+$x_j = p q_j + s_j$ with $0 \le s_j < p$ and put $Q = q_1 + \dots + q_k$. By Legendre's formula $v_p(x!) =
+\lfloor x/p \rfloor + v_p(\lfloor x/p \rfloor!)$, so $\sum_j v_p(x_j!) = Q + \sum_j v_p(q_j!) \ge Q + \mu_p(Q, k)$.
+Since $s_1 + \dots + s_k \le k(p-1)$, one has $Q \ge Q_0 = \max(0, \lceil (r - k(p-1))/p \rceil)$, and conversely
+every $Q$ with $Q_0 \le Q \le \lfloor r/p \rfloor$ and every distribution of $Q$ to the $q_j$ occur for suitable $s_j$.
+As $Q + \mu_p(Q,k)$ increases with $Q$, the minimum is $\mu_p(r,k) = Q_0 + \mu_p(Q_0, k)$. Here
+$Q_0 = \max(0, \lfloor (r+k-1)/p \rfloor - k + 1)$, so $Q_0 + k - 1 = \lfloor (r+k-1)/p \rfloor$ whenever $Q_0 > 0$.
+Iterating with $\lfloor \lfloor y/p^h \rfloor/p \rfloor = \lfloor y/p^{h+1} \rfloor$ and $\mu_p(0,k) = 0$ gives the
+formula.
+\end{proof}
+
+\begin{theorem}\label{thm:transport}
+Let $M$ be a $k \times k$ matrix of nonnegative integers with all row and column sums equal to $r$, and $p$ a prime.
+Then $p^e$ divides $M!\,c_r(M)$ for $e = \sum_{j=1}^{k} \mu_p(r, j)$.
+\end{theorem}
+
+\begin{proof}
+The case $r = 0$ is immediate: then $M = 0$, $c_0(M) = 1$ and $e = 0$. Assume $r \ge 1$, and for $k \ge 2$ multiply
+the identity of Lemma~\ref{lem:rec} by $M! = M_{uv}!\,\prod_j \alpha_j!\,\prod_i \beta_i!\,B!$. Since
+$\prod_{i,j}\binom{B_{ij}+T_{ij}}{T_{ij}} = (B+T)!/(B!\,T!)$ and row $i$ of $T$ has sum $\beta_i$,
+\[
+  M!\,c_r(M) = \pm \sum_T M_{uv}!\,\prod_j \alpha_j! \,\prod_i \binom{\beta_i}{T_{i1}, \dots, T_{i,k-1}}\,
+  (B+T)!\,c_r(B+T)
+\]
+with multinomial coefficients. The $k$ numbers $M_{uv}, \alpha_1, \dots, \alpha_{k-1}$ form row $u$ of $M$ and have sum
+$r$, so $p^{\mu_p(r,k)}$ divides $M_{uv}!\,\prod_j \alpha_j!$. Every $B + T$ is a $(k-1) \times (k-1)$ matrix with all
+row and column sums $r$, so induction on $k$ finishes the proof. For $k = 1$, $M!\,c_r(M) = r!$ and $v_p(r!) =
+\mu_p(r,1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:divisor}
+$2^{47}\, 3^{12}\, 5^3\, 7$ divides $\AT(15)$, and $d_{16} = 2^{53}\, 3^{10}\, 5 \cdot 7 \cdot 11 \cdot 13$ divides
+$\AT(16)$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:transport} to $M = J_{15} - I_{15}$ with $r = 14$ and to $M = J_{16}$ with $r = 16$; in both
+cases $M! = 1$. With Lemma~\ref{lem:at}, $v_p(\AT(15)) \ge \sum_{j=1}^{15} \mu_p(14,j) - v_p(14!)$ and
+$v_p(\AT(16)) \ge \sum_{j=1}^{16} \mu_p(16,j) - v_p(16!) - v_p(15!)$. Lemma~\ref{lem:factmin} gives the exponents
+$47, 12, 3, 1$ for $p = 2, 3, 5, 7$ and $n = 15$, and $53, 10$ for $p = 2, 3$ and $n = 16$. Stones and Wanless
+\cite[Theorems~3.6 and~3.8]{SW12} showed that for even $n$ every $t$ with $2 \le t \le n-1$ divides $\AT(n)$, except $t = n-1$
+when $n-1$ is prime (Table~\ref{tab:lit}); for $n = 16$ this gives the factors $5, 7, 11, 13$.
+\end{proof}
+
+The true exponents are much larger (Table~\ref{tab:fact}): for example $v_2(\AT(16)) = 94$.
+
+\subsection{Bounds}
+
+An a priori bound for the absolute value is also needed. Br\`egman's theorem gives one.
+
+\begin{lemma}\label{lem:bound}
+Let $M$ be a $k \times k$ $(0,1)$-matrix with all row and column sums equal to $r$. Then
+$|c_r(M)| \le \prod_{t=1}^{r} (t!)^{k/t}$. In particular
+\[
+  |\AT(n)| \le \frac{\prod_{t=1}^{n} (t!)^{n/t}}{n!\,(n-1)!} \ \text{for even $n$}, \qquad
+  |\AT(n)| \le \frac{\prod_{t=1}^{n-1} (t!)^{n/t}}{(n-1)!} \ \text{for odd $n$}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:2.1}, $|c_r(M)|$ is at most the number of ordered decompositions of $M$ into $r$ permutation matrices.
+Choose $P_{\tau_1}, P_{\tau_2}, \dots$ in turn. After $r - t$ choices the remaining matrix is a $(0,1)$-matrix with all
+row and column sums $t$, and the number of choices for the next permutation matrix is its permanent. By Br\`egman's
+theorem (see \cite[Section~3]{Stones10}) the permanent of a $(0,1)$-matrix with row sums $t$ is at most $(t!)^{k/t}$.
+The two bounds for $\AT(n)$ follow with Lemma~\ref{lem:at}, applied to $c_n(J_n)$ for even $n$ and to $c_{n-1}(J_n -
+I_n)$ for odd $n$.
+\end{proof}
+
+For $n = 15, 16$ a smaller bound comes from splitting the rows into two parts; for $n = 16$ it is smaller by $22$
+bits, for $n = 15$ by $6$ bits. Its proof uses the \emph{Fischer pairing} $\langle p, q\rangle = \sum_\alpha \alpha!\,
+p_\alpha\, q_\alpha$ of polynomials $p = \sum_\alpha p_\alpha w^\alpha$ and $q$ in the entries of an $s \times s$ matrix
+$W$, where $\alpha! = \prod_{i,j} \alpha_{ij}!$. It is bilinear, $\langle p, q\rangle = (p(\partial) q)(0)$, where
+$p(\partial)$ replaces each $w_{ij}$ by $\partial/\partial w_{ij}$, and by the chain rule $\langle p \circ L, q\rangle =
+\langle p, q \circ L^{\mathsf T}\rangle$ for every linear substitution $L$ of the variables, also between two sets of
+variables of different size, and with coefficients in any polynomial ring over $\mathbb C$. For the left multiplication $W
+\mapsto gW$ the transpose is $W \mapsto g^{\mathsf T} W$.
+
+\begin{lemma}\label{lem:half}
+Let $M$ be a $k \times k$ $(0,1)$-matrix with all row sums equal to $r$, and let $k = k_1 + k_2$ with
+$k_1, k_2 \ge 1$. Then
+\[
+  c_r(M)^2 \le \beta(k_1, r)\, \beta(k_2, r), \qquad \beta(s, r) = \prod_{i=1}^{s} \frac{(r+i-1)!}{(i-1)!} .
+\]
+In particular $|c_n(J_n)| \le \beta(n/2, n)$ for even $n$.
+\end{lemma}
+
+\begin{proof}
+The case $r = 0$ is immediate, since then $M = 0$ and $c_0(M) = 1 = \beta(k_1, 0)\,\beta(k_2, 0)$; assume $r \ge 1$.
+
+\emph{Splitting the rows.} Let $M_1$ and $M_2$ be the upper $k_1$ and the lower $k_2$ rows of $M$, and let $X$ be the
+generic $k \times k$ matrix with upper rows $Y$ and lower rows $Z$. Then $c_r(M)$ is the coefficient of $y^{M_1}
+z^{M_2}$ in $\det(X)^r$. Write $X = AB$ with the $k \times 2k$ matrix $A = \operatorname{diag}(Y, Z)$ and the $2k
+\times k$ matrix $B$ consisting of two identity matrices on top of each other. By the Cauchy--Binet formula, $\det X$
+is the sum of $\det(A_S)\det(B_S)$ over the $k$-subsets $S$ of the columns of $A$. Here $\det(A_S) \ne 0$ only if $S$
+consists of $k_1$ columns $K$ of $Y$ and $k_2$ columns $L$ of $Z$, and then $\det(A_S) = \Delta_K(Y)\,\Delta_L(Z)$,
+where $\Delta_K$ is the maximal minor in the columns $K$; and $\det(B_S) = 0$ unless $L$ is the complement $\bar K$,
+in which case $\det(B_S) = \pm 1$. So $\det X = \sum_K \varepsilon(K)\,\Delta_K(Y)\,\Delta_{\bar K}(Z)$ with $|\varepsilon(K)|
+= 1$; the signs are not needed. Multiplying $r$ such expansions and taking coefficients gives
+\[
+  c_r(M) = \sum_{\mathcal K} \varepsilon(\mathcal K)\, A_1(\mathcal K)\, A_2(\bar{\mathcal K}), \qquad
+  A_1(\mathcal K) = \bigl[y^{M_1}\bigr] \prod_{t=1}^{r} \Delta_{K_t}(Y),
+\]
+the sum over the sequences $\mathcal K = (K_1, \dots, K_r)$ of $k_1$-subsets of the columns, with $\bar{\mathcal K} =
+(\bar K_1, \dots, \bar K_r)$, $|\varepsilon(\mathcal K)| = 1$, and $A_2$ defined like $A_1$ with $Z$ and $M_2$. Since
+$\mathcal K \mapsto \bar{\mathcal K}$ is a bijection onto the sequences of $k_2$-subsets, the Cauchy--Schwarz inequality
+gives $c_r(M)^2 \le Q_1 Q_2$ with $Q_i = \sum A_i^2$, the sum over all sequences. It remains to show $Q_1 \le \beta(k_1,
+r)$; the same argument gives $Q_2 \le \beta(k_2, r)$.
+
+\emph{$Q_1$ as a Fischer pairing.} Let $Y'$ be a second generic $k_1 \times k$ matrix. By the Cauchy--Binet formula,
+$\det(Y Y'^{\mathsf T}) = \sum_K \Delta_K(Y)\,\Delta_K(Y')$, so $Q_1$ is the coefficient of $y^{M_1} y'^{M_1}$ in
+$\det(Y Y'^{\mathsf T})^r$. For fixed $Y$, $\det(Y Y'^{\mathsf T})^r = \det^r \circ L_Y$ for the linear map $L_Y$ with
+$w_{ij} \mapsto \sum_c y_{ic}\, y'_{jc}$. Since $M_1$ has entries $0, 1$, the coefficient of $y'^{M_1}$ in a polynomial
+$q$ in $Y'$ is $\langle y'^{M_1}, q\rangle$, and the transpose rule gives
+\[
+  \bigl[y'^{M_1}\bigr] \det(Y Y'^{\mathsf T})^r = \langle \Phi_Y, \det^r \rangle, \qquad
+  \Phi_Y(W) = \prod_{(j,c):\, (M_1)_{jc} = 1}\ \sum_{i} y_{ic}\, w_{ij} .
+\]
+So $Q_1$ is the coefficient of $y^{M_1}$ in the polynomial $\Pi(Y) = \langle \Phi_Y, \det^r \rangle$. Let $m$ exceed the
+degree of $\Pi$ and let $\omega$ be a primitive $m$-th root of unity. For $a \in (\mathbb Z/m)^{k_1 \times k}$ let
+$z_a$ have the entries $\omega^{a_{ic}}$ where $(M_1)_{ic} = 1$ and $0$ elsewhere. Averaging $\omega^{-\sum_{i,c} (M_1)_{ic}\, a_{ic}}
+\Pi(z_a)$ over $a$ extracts the coefficient of $y^{M_1}$, because $M_1$ has entries $0, 1$. Hence $|Q_1| \le
+\max_a |\langle \Phi_{z_a}, \det^r\rangle|$.
+
+\emph{A bound on $\mathrm{SU}(k_1)$.} Fix $z = z_a$ and put $f = \Phi_z$, a homogeneous polynomial of degree $k_1 r$ in
+$W$. For $U \in \mathrm{SU}(k_1)$ and the columns $z_c$ of $z$, $f(U) = \prod_{(j,c)} (U^{\mathsf T} z_c)_j$, the
+product over the $k_1 r$ pairs with $(M_1)_{jc} = 1$, and $\sum_{(j,c)} |(U^{\mathsf T} z_c)_j|^2 \le \sum_c
+\|z_c\|^2 = k_1 r$. By the inequality of arithmetic and geometric means, $|f(U)| \le 1$.
+
+\emph{Averaging.} Let $\bar f(W) = \int_{\mathrm{SU}(k_1)} f(g^{-1} W)\,dg$ with the Haar probability measure. For $g \in
+\mathrm{SU}(k_1)$ the transpose rule and $\det(g) = 1$ give $\langle f(g^{-1} \cdot), \det^r\rangle = \langle f,
+\det^r\rangle$, so $\langle \bar f, \det^r\rangle = \langle f, \det^r\rangle$, and $|\bar f(I)| \le 1$. The polynomial $\bar f$ is
+invariant under left multiplication by $\mathrm{SU}(k_1)$. It is also invariant under the transvections $I + tE_{ij}$,
+$i \ne j$, $t \in \mathbb C$: differentiating $\bar f(R(\theta) W) = \bar f(W)$ at $\theta = 0$ for the rotations $R(\theta)$ in
+the coordinate plane $(i, j)$, with real and with imaginary off-diagonal entries, shows that $D_{ij} = \sum_l w_{jl}\,
+\partial/\partial w_{il}$ annihilates $\bar f$, and $\frac{d}{dt} \bar f((I + tE_{ij}) W) = (D_{ij} \bar f)((I + tE_{ij}) W) = 0$. The
+transvections generate $\mathrm{SL}_{k_1}(\mathbb C)$, and an invertible $W$ is $h \cdot \operatorname{diag}(\det W, 1,
+\dots, 1)$ with $h \in \mathrm{SL}_{k_1}(\mathbb C)$. Therefore $\bar f(W) = \varphi(\det W)$ for the polynomial $\varphi(d) =
+\bar f(\operatorname{diag}(d, 1, \dots, 1))$, and homogeneity of degree $k_1 r$ gives $\varphi(d) = \varphi(1)\, d^r$. Hence
+$\bar f = \bar f(I) \det^r$ and
+\[
+  |\langle f, \det^r\rangle| = |\bar f(I)|\, \langle \det^r, \det^r\rangle \le \langle \det^r, \det^r\rangle .
+\]
+
+\emph{Cayley's identity.} Finally $\langle \det^r, \det^r \rangle = (\det(\partial)^r \det(W)^r)(0)$, and Cayley's
+identity $\det(\partial) \det(W)^s = s(s+1)\cdots(s+k_1-1) \det(W)^{s-1}$ \cite{CSS} gives $\prod_{s=1}^{r}
+\prod_{i=1}^{k_1} (s+i-1) = \beta(k_1, r)$. (Cayley's identity also follows from the invariance argument above:
+$\det(\partial)\det^s$ is invariant under left multiplication by $\mathrm{SL}_{k_1}(\mathbb C)$ and homogeneous of
+degree $k_1(s-1)$, hence a multiple of $\det^{s-1}$, and one coefficient determines the factor.) For $M = J_n$ with $n$
+even take $k_1 = k_2 = n/2$.
+\end{proof}
+
+With Lemma~\ref{lem:at} the lemma gives $|\AT(n)| \le \beta(n/2, n) / (n!\,(n-1)!)$ for even $n$ and $|\AT(n)| \le
+\sqrt{\beta(\frac{n-1}2, n-1)\, \beta(\frac{n+1}2, n-1)} \big/ (n-1)!$ for odd $n$, applied to $J_n - I_n$. For
+$n = 16$ this is $2^{351.4}$, compared with $2^{373.4}$ from Lemma~\ref{lem:bound}, and for $n = 15$ it is $2^{305.2}$,
+compared with $2^{311.2}$.

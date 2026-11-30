@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+% float must come before hyperref, which pubpaper loads; otherwise PDF anchors are duplicated.
+\usepackage{float}
+\usepackage[colorlinks]{pubpaper}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{tikz}
+% the algorithm float as in algorithm.sty
+\floatstyle{ruled}
+\newfloat{algorithm}{htbp}{loa}
+\floatname{algorithm}{Algorithm}
+\floatstyle{plain}
+\usepackage[noend]{algpseudocode}
+\usetikzlibrary{arrows.meta}
+\newcommand{\AT}{\operatorname{AT}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{The Alon--Tarsi constants of orders 11 to 16}
+\author{Nils Juenemann\\ {\small\href{mailto:arxiv@nilsjuenemann.de}{\texttt{arxiv@nilsjuenemann.de}}}}
+\date{November 30, 2026}
+\hypersetup{pdftitle={The Alon--Tarsi constants of orders 11 to 16},pdfauthor={Nils Juenemann}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Alon--Tarsi constant $\AT(n)$ is the difference between the numbers of even and odd Latin squares of order $n$
+whose diagonal entries all equal a prescribed symbol, divided by $(n-1)!$. I compute $\AT(n)$ for $11 \le n \le 16$,
+extending the previously known range $n \le 10$; $\AT(16)$ has $77$ decimal digits. For $n = 12, 14, 16$ the values
+give the difference between the numbers of even and odd Latin squares of order $n$, the quantity in the Alon--Tarsi
+conjecture, and, through a theorem of Aharoni and Loebl, the same difference for reduced Latin squares of orders $13$,
+$15$ and $17$. A Schur complement and the dual Cauchy identity express $\AT(n)$ as a weighted sum, over partitions, of
+traces of compositions of four linear maps between permutation-fixed subspaces of Schur modules. For even $n$, a second
+formula in the same traces restricts the sum to partitions with at most $n-1$ columns, making the computation of
+$\AT(16)$ feasible. The traces are computed modulo primes, and the values are reconstructed uniquely by the Chinese
+remainder theorem, using a $p$-adic divisibility theorem and explicit a priori bounds proved in the paper. For
+$n = 15$ the reconstruction also uses a congruence of Berndsen.
+\end{abstract}
+
+% Sections are listed in sections/order.tex.
+\input{sections/order}
+
+\Needspace{8\baselineskip}
+\section*{Use of AI}
+AI tools (Claude by Anthropic and Codex by OpenAI) were used in the course of this research to explore mathematical
+ideas, develop and check proofs, implement and test computations, and prepare the manuscript. The author critically
+reviewed the mathematical arguments and references, cross-checked the computer-assisted results as described in
+Sections~\ref{sec:comp} and~\ref{sec:checks}, and takes full responsibility for the content.
+
+\bibliographystyle{plainurl}
+{\small\raggedright\bibliography{references}}
+\end{document}

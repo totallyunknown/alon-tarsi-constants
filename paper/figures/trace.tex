@@ -1,0 +1,25 @@
+% Figure: the four maps of Corollary 3.3 (Section 3).
+\begin{tikzpicture}[font=\small, >={Stealth[length=2mm]}]
+  % the block matrix
+  \begin{scope}[shift={(-5.2,-0.9)}]
+    \fill[gray!25] (0,1.8) rectangle (0.8,1.0);
+    \fill[gray!10] (0.8,1.8) rectangle (1.8,1.0);
+    \fill[gray!10] (0,1.0) rectangle (0.8,0);
+    \fill[gray!25] (0.8,1.0) rectangle (1.8,0);
+    \draw (0,0) rectangle (1.8,1.8);
+    \draw (0.8,0) -- (0.8,1.8); \draw (0,1.0) -- (1.8,1.0);
+    \node at (0.4,1.4) {$A$}; \node at (1.3,1.4) {$B$};
+    \node at (0.4,0.5) {$C$}; \node at (1.3,0.5) {$D$};
+    \node[left] at (0,0.9) {$X =$};
+    \node[font=\scriptsize, align=center] at (0.9,-0.45) {$a + b$};
+  \end{scope}
+  % the two fixed subspaces
+  \node[draw, circle, minimum size=1.15cm] (Va) at (0,0) {$V_a$};
+  \node[draw, circle, minimum size=1.15cm] (Vb) at (4.2,0) {$V_b$};
+  \draw[->, thick] (Va) to[bend left=28] node[above] {$C_\nu$: coefficient of $\prod C_{ij}$} (Vb);
+  \draw[->, thick] (Vb) to[bend left=28] node[below] {$B_\nu$: coefficient of $\prod B_{ij}$} (Va);
+  \draw[->, thick] (Va.north west) to[out=135, in=225, looseness=7] node[left] {$A_\nu$} (Va.south west);
+  \draw[->, thick] (Vb.north east) to[out=45, in=-45, looseness=7] node[right] {$D_\nu$} (Vb.south east);
+  \node[font=\scriptsize, align=center, text width=3.2cm] at (0,-1.75) {$S_\nu(\Q^a)$, weight $(b, \dots, b)$,\\ fixed by permutations};
+  \node[font=\scriptsize, align=center, text width=3.2cm] at (4.2,-1.75) {$S_\nu(\Q^b)$, weight $(a, \dots, a)$,\\ fixed by permutations};
+\end{tikzpicture}

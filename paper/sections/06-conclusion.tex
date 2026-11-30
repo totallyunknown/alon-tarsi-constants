@@ -1,0 +1,40 @@
+\FloatBarrier
+\section{Concluding remarks}\label{sec:conclusion}
+
+The block traces suggest an approach to the conjecture itself, but it fails. For even $n = 2d$ the sign in the first formula of
+Theorem~\ref{thm:even} is $(-1)^{\binom n2 + d} = 1$, so if all block traces $T_\nu$ were nonnegative and one of them
+positive, then $\AT(n) > 0$. They are not.
+
+The block traces are integers (Lemma~\ref{lem:integral}), and by Lemma~\ref{lem:tracebound} each is at most
+$H_\nu H_{\nu^c}$ in absolute value. For even $n \le 14$ this bound is below half the product of all primes computed for
+that order, including the control prime (at $n = 12$ all seven primes are needed; $\log_2$ of the largest bound is
+$269.3$ for $n = 14$, against $279.0$ bits of primes), so each block trace is determined by its residues. I reconstructed all of them; their weighted sums reproduce $\AT(n)$ exactly. As in Section~\ref{sec:comp}, the
+following statistics refer to the partitions $\nu$ of $d^2$ with at most $d$ parts, $\nu_1 \le n$ and nonzero fixed
+subspace; for all other $\nu$ in this range $T_\nu = 0$ by Lemma~\ref{lem:fixed}(3). For $n = 6, 8, 10$ all these
+block traces are positive. For $n = 12$ exactly $2$ of the $494$ block traces are negative and $6$ vanish, and for
+$n = 14$ exactly $65$ of the $2937$ are negative and $4$ vanish. The negative terms are among the smallest (Figure~\ref{fig:contributions}) and amount to $1.0 \cdot 10^{-5}$ and
+$5.3 \cdot 10^{-6}$ of the sum. Positivity of the single terms thus fails only by a very small amount.
+
+\begin{figure}[ht]
+\centering
+\input{figures/contributions}
+\caption{The absolute values $|s_{\nu'}(1^n)\,T_\nu| \big/ \sum_\mu s_{\mu'}(1^n)\,T_\mu$ of the terms of the first
+formula of Theorem~\ref{thm:even}, relative to their sum and sorted in decreasing order, on a logarithmic scale, for
+$n = 12$ ($488$ nonzero terms) and $n = 14$ ($2933$ nonzero terms). The circles mark the negative terms.}
+\label{fig:contributions}
+\end{figure}
+
+For the next orders the obstacle is the size of the fixed subspaces. For $n = 16$ the largest one has dimension $19595$,
+and the dense linear algebra on the largest subspaces dominates the running time. I have no reliable estimate for
+$n = 18$: extrapolations of the measured work from $n = 10, 12, 14$ differ by orders of magnitude, but all of them put
+$n = 18$ far beyond the present computation.
+
+The results of Section~\ref{sec:2} and the reconstruction of Section~\ref{sec:comp} from the computed residues are
+formalised in Lean 4 with Mathlib (version 4.34.0) and checked by the Lean kernel, with the cited theorems of Stones
+and Wanless and of Berndsen as hypotheses. The sources are in the repository of Section~\ref{sec:comp}.
+
+The data raise some questions. Why does the exponent of $2$ in $L_n^e - L_n^o$ equal $\binom n2$, except at $n = 10$
+and $n = 14$? Why are almost all block traces positive, and is there a decomposition of $T_\nu$ into a positive main part
+and a small correction? In these data every $T_\nu$ is divisible by $(d!)^4$, and the greatest common divisor of the block traces is
+$2^{r} (d!)^4$ with $r = 6, 12, 20, 36, 44$ for $n = 2d = 6, \dots, 14$. Where do the further powers of $2$ come
+from?

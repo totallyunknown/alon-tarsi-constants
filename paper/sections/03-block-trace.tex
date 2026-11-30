@@ -1,0 +1,352 @@
+\section{The block trace formula}\label{sec:block}
+
+\subsection{Schur modules}
+
+For a partition $\nu$ with at most $k$ parts let $S_\nu(\Q^k)$ be the irreducible polynomial representation of
+$\mathrm{GL}_k(\Q)$ with highest weight $\nu$. It is the value at $\Q^k$ of the Schur functor $S_\nu$, so every $k'
+\times k$ matrix $g$ gives a linear map $S_\nu(g) \colon S_\nu(\Q^k) \to S_\nu(\Q^{k'})$ whose matrix entries, in
+fixed bases, are polynomials in the entries of $g$, homogeneous of degree $|\nu|$, with $S_\nu(gh) = S_\nu(g)
+S_\nu(h)$ \cite[Chapter~I, Appendix~A]{Macdonald}. If $\nu$ has more than $k$ parts, then $S_\nu(\Q^k) = 0$. For a
+square matrix $g$ the trace $s_\nu(g) = \Tr S_\nu(g)$ is the Schur polynomial in the eigenvalues of $g$; in particular
+$\dim S_\nu(\Q^m) = s_\nu(1^m)$, the Schur polynomial at $m$ variables equal to $1$. It is nonzero exactly when $\nu$
+has at most $m$ parts. Write $\nu'$ for the conjugate partition.
+
+Replacing $x$ by $-x$ in the dual Cauchy identity \cite[Chapter~I, (4.3$'$)]{Macdonald} gives $\prod_{i,j}(1 - x_i
+y_j) = \sum_\nu (-1)^{|\nu|} s_\nu(x)\, s_{\nu'}(y)$. With $y = (1^m)$ and $x$ the eigenvalues of a square matrix $Y$
+this reads
+\begin{equation}\label{eq:cauchy}
+  \det(I - Y)^m = \sum_{\nu} (-1)^{|\nu|}\, s_{\nu'}(1^m)\, s_\nu(Y),
+\end{equation}
+where the sum is finite: $s_\nu(Y) = 0$ when $\nu$ has more parts than $Y$ has rows, and $s_{\nu'}(1^m) = 0$ when
+$\nu_1 > m$.
+
+The inverse of a matrix enters through the Schur complement, and the following duality makes the resulting terms
+polynomial. Let $k \ge \nu_1$ and let $\kappa = (k - \nu_a, \dots, k - \nu_1)$ be the complement of $\nu$ in the $a
+\times k$ rectangle, where $\nu$ is padded with zeros to $a$ parts. The dual of $S_\nu(\Q^a)$, twisted by the $k$-th
+power of the determinant, is isomorphic to $S_\kappa(\Q^a)$ \cite[Section~15.5]{FH}. Equivalently there is a
+nondegenerate bilinear pairing $\langle\cdot,\cdot\rangle \colon S_\nu(\Q^a) \times S_\kappa(\Q^a) \to \Q$ with
+\begin{equation}\label{eq:pairing}
+  \langle S_\nu(g) u, S_\kappa(g) w \rangle = \det(g)^k \langle u, w \rangle \qquad (g \in \mathrm{GL}_a(\Q)).
+\end{equation}
+For a linear map $Y$ on $S_\kappa(\Q^a)$ let $Y^\dagger$ be its adjoint on $S_\nu(\Q^a)$, defined by $\langle
+Y^\dagger u, w \rangle = \langle u, Y w \rangle$; for a linear map $Z$ on $S_\nu(\Q^a)$ let $Z^\ddagger$ be its adjoint on
+$S_\kappa(\Q^a)$, defined by $\langle Z u, w \rangle = \langle u, Z^\ddagger w \rangle$. Then $(Y^\dagger)^\ddagger = Y$
+and $\Tr Z^\ddagger = \Tr Z$.
+
+\begin{lemma}\label{lem:inverse}
+For every invertible $a \times a$ matrix $g$,
+\[
+  \det(g)^k\, S_\nu(g^{-1}) = S_\kappa(g)^\dagger \quad\text{and}\quad \det(g)^k\, S_\kappa(g^{-1}) = S_\nu(g)^\ddagger .
+\]
+In particular the entries of $\det(g)^k S_\nu(g^{-1})$ are polynomials in the entries of $g$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:pairing} with $S_\nu(g) S_\nu(g^{-1}) = I$, one gets $\det(g)^k \langle S_\nu(g^{-1}) u, w\rangle = \langle
+u, S_\kappa(g) w \rangle$ for all $u$ and $w$, which is the first identity. The second follows in the same way from
+$\langle S_\nu(g) u, w\rangle = \det(g)^k \langle u, S_\kappa(g^{-1}) w \rangle$, which is \eqref{eq:pairing} applied to
+$u$ and $S_\kappa(g^{-1}) w$. The right-hand sides are polynomial in $g$, since $S_\kappa(g)$ is.
+\end{proof}
+
+\subsection{The trace formula}
+
+Let $a, b \ge 1$ and split a matrix $X$ of indeterminates of order $a + b$ as
+\[
+  X = \begin{pmatrix} A & B \\ C & D \end{pmatrix}
+\]
+with square blocks $A$ of order $a$ and $D$ of order $b$. For a partition $\nu$ and an integer $k \ge \nu_1$ put
+$\widehat A^{(k)}_\nu = \det(A)^k S_\nu(A^{-1})$ and $\widehat D^{(k)}_\nu = \det(D)^k S_\nu(D^{-1})$, which are
+polynomial by Lemma~\ref{lem:inverse}.
+
+\begin{theorem}\label{thm:trace}
+Let $m \ge 1$ and $e \ge 0$. Then
+\[
+  \det(A)^e \det(D)^e \det(X)^m = \sum_{\nu} (-1)^{|\nu|}\, s_{\nu'}(1^m)\,
+  \Tr\bigl( \widehat A^{(m+e)}_\nu\, S_\nu(B)\, \widehat D^{(m+e)}_\nu\, S_\nu(C) \bigr),
+\]
+the sum over the partitions $\nu$ with at most $\min(a, b)$ parts and $\nu_1 \le m$. Here $S_\nu(B) \colon S_\nu(\Q^b)
+\to S_\nu(\Q^a)$ and $S_\nu(C) \colon S_\nu(\Q^a) \to S_\nu(\Q^b)$, and the trace is taken on $S_\nu(\Q^a)$.
+\end{theorem}
+
+\begin{proof}
+Both sides are polynomials, so it suffices to prove the identity when $A$ and $D$ are invertible. The Schur complement
+gives $\det X = \det A \cdot \det(D - C A^{-1} B) = \det A \det D \det(I_b - Y)$ with $Y = D^{-1} C A^{-1} B$. By
+\eqref{eq:cauchy} and functoriality,
+\[
+  \det(X)^m = \det(A)^m \det(D)^m \sum_\nu (-1)^{|\nu|}\, s_{\nu'}(1^m)\,
+  \Tr\bigl(S_\nu(D^{-1}) S_\nu(C) S_\nu(A^{-1}) S_\nu(B)\bigr),
+\]
+where the trace is on $S_\nu(\Q^b)$ and the factor $S_\nu(A^{-1})$ acts on $S_\nu(\Q^a)$. The term vanishes if $\nu$ has
+more than $a$ parts, since then $S_\nu(\Q^a) = 0$, and it vanishes if $\nu$ has more than $b$ parts or $\nu_1 > m$. Moving
+the factors cyclically and multiplying by $\det(A)^e \det(D)^e$ gives the stated form.
+\end{proof}
+
+The theorem becomes a formula for coefficients because the four blocks have disjoint sets of variables. For matrices
+$\alpha$ of order $a$ and $\delta$ of order $b$ with nonnegative integer entries, and with $a \le b$, define the linear
+maps
+\[
+\begin{aligned}
+  A_\nu &= [A^\alpha]\, \widehat A^{(m+e)}_\nu \ \text{on } S_\nu(\Q^a), &
+  B_\nu &= [B^{J}]\, S_\nu(B) \colon S_\nu(\Q^b) \to S_\nu(\Q^a),\\
+  D_\nu &= [D^\delta]\, \widehat D^{(m+e)}_\nu \ \text{on } S_\nu(\Q^b), &
+  C_\nu &= [C^{J}]\, S_\nu(C) \colon S_\nu(\Q^a) \to S_\nu(\Q^b),
+\end{aligned}
+\]
+where $[A^\alpha]$ takes the coefficient of $\prod_{i,j} A_{ij}^{\alpha_{ij}}$ in every matrix entry, and $J$ is the all-ones
+matrix of the shape of $B$ or $C$.
+
+\begin{corollary}\label{cor:coef}
+Let $a \le b$ and $M = \begin{pmatrix} \alpha & J \\ J & \delta \end{pmatrix}$. Then
+\[
+  [x^M] \det(A)^e \det(D)^e \det(X)^m = (-1)^{ab} \sum_{\nu} s_{\nu'}(1^m)\, \Tr(A_\nu B_\nu D_\nu C_\nu),
+\]
+the sum over the partitions $\nu$ of $ab$ with at most $a$ parts and $\nu_1 \le m$.
+\end{corollary}
+
+\begin{proof}
+Write the trace in Theorem~\ref{thm:trace} as a sum of products of four matrix entries, one from each factor. The
+entries of $S_\nu(B)$ are homogeneous of degree $|\nu|$ in the variables of $B$, and the monomial $x^M$ has degree $ab$
+in these variables, so only $|\nu| = ab$ contributes. Each of the four factors depends only on the variables of its own
+block, so the coefficient of $x^M$ in a product of four entries is the product of the four coefficients. Summing gives
+the trace of the product of the coefficient maps.
+\end{proof}
+
+Figure~\ref{fig:trace} shows the trace of Corollary~\ref{cor:coef} as a closed walk: each block of $X$ contributes one
+map, and the walk passes through the two subspaces to which Lemma~\ref{lem:fixed} below reduces the trace.
+
+\begin{figure}[ht]
+\centering
+\input{figures/trace}
+\caption{The four maps in the trace of Corollary~\ref{cor:coef}. The off-diagonal blocks take the coefficient of the
+product of all their variables and map between the fixed subspaces $V_a$ and $V_b$ of Lemma~\ref{lem:fixed}. The
+diagonal maps enter through their compressions $\pi_a A_\nu \pi_a$ and $\pi_b D_\nu \pi_b$ to these subspaces; in all
+cases used below they preserve the subspaces, and the compressions are restrictions. For even $n = 2d$ the two off-diagonal maps coincide, and so do the two diagonal maps
+(Theorem~\ref{thm:even}).}
+\label{fig:trace}
+\end{figure}
+
+\subsection{Fixed subspaces}
+
+The maps $B_\nu$ and $C_\nu$ have small rank, because the monomial $\prod_{i,j} B_{ij}$ is multiplied by a fixed
+character under diagonal scaling of rows and columns and is invariant under their permutations. For a partition $\nu$ of $ab$ with at most $a$ parts let $V_a \subseteq
+S_\nu(\Q^a)$ be the space of vectors of weight $(b, \dots, b)$ that are fixed by $S_\nu(P)$ for every permutation matrix
+$P$ of order $a$, and define $V_b \subseteq S_\nu(\Q^b)$ in the same way with weight $(a, \dots, a)$ and permutation
+matrices of order $b$. Let $\pi_a$ and $\pi_b$ be the projections onto $V_a$ and $V_b$ obtained by first projecting onto
+the weight space and then averaging over the permutation matrices.
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:fixed}
+\begin{enumerate}[label=(\arabic*)]
+\item $B_\nu = \pi_a B_\nu \pi_b$ and $C_\nu = \pi_b C_\nu \pi_a$.
+\item If $\alpha$ has all row and column sums equal and $P \alpha P^{\mathsf T} = \alpha$ for every permutation matrix $P$,
+then $A_\nu$ commutes with the action of the diagonal matrices and of the permutation matrices, so it maps $V_a$ into
+itself. The same holds for $D_\nu$ and $\delta$.
+\item Under the hypotheses of (2) for $\alpha$ and $\delta$, $\Tr(A_\nu B_\nu D_\nu C_\nu)$ is the trace of the
+product of the restrictions of $A_\nu$, $B_\nu$, $D_\nu$ and $C_\nu$ to $V_a$ and $V_b$. In general it is the trace of
+the product of $B_\nu$, $C_\nu$ and the compressions $\pi_a A_\nu \pi_a$, $\pi_b D_\nu \pi_b$; in particular the term
+of $\nu$ vanishes unless $V_a \ne 0$ and $V_b \ne 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For diagonal matrices $t$ of order $a$ and $s$ of order $b$, functoriality gives $S_\nu(tBs) = S_\nu(t)
+S_\nu(B) S_\nu(s)$. The substitution $B \mapsto tBs$ multiplies the monomial $\prod_{i,j} B_{ij}$ by $\prod_i t_i^b
+\prod_j s_j^a$, so $S_\nu(t) B_\nu S_\nu(s) = \prod_i t_i^b \prod_j s_j^a\, B_\nu$. Applied to weight vectors this shows
+that $B_\nu$ kills every weight space except the one of weight $(a, \dots, a)$, and that its image lies in the weight
+space of weight $(b, \dots, b)$. In the same way, for permutation matrices $P$ and $Q$ the substitution $B \mapsto PBQ$
+fixes the monomial, so $S_\nu(P) B_\nu S_\nu(Q) = B_\nu$, and averaging over $P$ and $Q$ gives the claim. The argument for
+$C_\nu$ is the same.
+
+(2) For an invertible matrix $h$ of order $a$, the substitution $A \mapsto h A h^{-1}$ changes $\widehat A^{(k)}_\nu$
+into $S_\nu(h) \widehat A^{(k)}_\nu S_\nu(h)^{-1}$. For $h$ diagonal it multiplies $A^\alpha$ by $\prod_i h_i^{r_i -
+c_i}$, where $r_i$ and $c_i$ are the row and column sums of $\alpha$, and this factor is $1$. For $h$ a permutation matrix
+it maps $A^\alpha$ to $A^{h^{\mathsf T} \alpha h}$, which is $A^\alpha$ by assumption. Hence taking the coefficient of
+$A^\alpha$ commutes with conjugation by these $h$.
+
+(3) By (1), $A_\nu B_\nu D_\nu C_\nu = A_\nu \pi_a B_\nu \pi_b D_\nu \pi_b C_\nu \pi_a$, and by (2) the maps $\pi_a A_\nu
+\pi_a$ and $\pi_b D_\nu \pi_b$ are the restrictions. Cyclic invariance of the trace finishes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:plethysm}
+The dimension of $V_a$ is the plethysm coefficient $\langle s_\nu, h_a[h_b] \rangle$, the multiplicity of
+$S_\nu(\Q^N)$ in $\mathrm{Sym}^a(\mathrm{Sym}^b \Q^N)$ for large $N$, and likewise $\dim V_b = \langle s_\nu, h_b[h_a]
+\rangle$. Indeed, $\mathrm{Sym}(\Q^N \otimes \Q^a) \cong \bigoplus_\nu S_\nu(\Q^N) \otimes S_\nu(\Q^a)$ as a module over
+$\mathrm{GL}_N \times \mathrm{GL}_a$, since both sides have the same character by the Cauchy identity
+\cite[Chapter~I, (4.3)]{Macdonald}. The part of weight $(b, \dots, b)$ for the diagonal matrices of $\mathrm{GL}_a$ is
+$(\mathrm{Sym}^b \Q^N)^{\otimes a}$, on which the permutation matrices of order $a$ permute the tensor factors, and
+taking invariants gives $\mathrm{Sym}^a(\mathrm{Sym}^b \Q^N) \cong \bigoplus_\nu S_\nu(\Q^N) \otimes V_a$. The
+computation therefore takes place on the multiplicity spaces of the plethysms $h_a[h_b]$ and $h_b[h_a]$, which appear in
+Foulkes's conjecture and in the work of Kumar and Landsberg \cite{KL}.
+\end{remark}
+
+The hypotheses of (2) hold for $\alpha = J_a$ and $\alpha = J_a - I_a$, the only cases needed below. The dimensions of
+$V_a$ and $V_b$ are far smaller than those of the Schur modules, and they are what the computation has to handle
+(Section~\ref{sec:comp}).
+
+\subsection{Odd order}
+
+For odd $n = 2a + 1$ put $b = a + 1$ and apply Corollary~\ref{cor:coef} with $m = n - 1 = 2a$, $e = 0$, $\alpha =
+J_a - I_a$ and $\delta = J_b - I_b$. Then $M = J_n - I_n$, and $(-1)^{ab} = 1$ since $ab = a(a+1)$ is even. With
+Lemma~\ref{lem:at}(1) this gives the formula used for $n = 11, 13, 15$.
+
+\begin{proposition}\label{prop:odd}
+For odd $n = 2a + 1$,
+\[
+  (-1)^{\binom n2}\,(n-1)!\,\AT(n) = \sum_\nu s_{\nu'}(1^{n-1})\, \Tr(A_\nu B_\nu D_\nu C_\nu),
+\]
+the sum over the partitions $\nu$ of $a(a+1)$ with at most $a$ parts and $\nu_1 \le n - 1$, where $A_\nu$ and
+$D_\nu$ take the coefficient of all off-diagonal variables of the diagonal blocks in $\det(A)^{n-1} S_\nu(A^{-1})$ and
+$\det(D)^{n-1} S_\nu(D^{-1})$.
+\end{proposition}
+
+\subsection{Even order: two formulas}
+
+For even $n = 2d$ both blocks have order $d$, and $B_\nu$ and $C_\nu$ are the same map. For a partition $\nu$ of $d^2$
+with at most $d$ parts and $\nu_1 \le n$ put
+\[
+  \Theta_\nu = [X^{J_d}]\, S_\nu(X), \qquad \widehat\Theta_\nu = [X^{J_d}]\, \det(X)^n S_\nu(X^{-1}), \qquad
+  T_\nu = \Tr\bigl( (\widehat\Theta_\nu \Theta_\nu)^2 \bigr),
+\]
+where $X$ is a $d \times d$ matrix of indeterminates and both maps act on $S_\nu(\Q^d)$. I call $T_\nu$ the \emph{block
+trace} of $\nu$. The first formula below is Corollary~\ref{cor:coef} applied to $c_n(J_n)$. The second one starts from
+$c_{n-1}(J_n - I_n)$ and moves the missing diagonal into the two diagonal blocks.
+
+\begin{lemma}\label{lem:jackson}
+For even $n = 2d$, split into blocks of order $d$,
+\[
+  [x^{J_n}] \det(A) \det(D) \det(X)^{n-1} = (d!)^2\, c_{n-1}(J_n - I_n).
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding $\det A$ and $\det D$ into permutations gives
+\[
+  [x^{J_n}] \det(A) \det(D) \det(X)^{n-1} = \sum_{\sigma, \tau} \sgn\sigma \sgn\tau\; c_{n-1}\bigl(J_n - (P_\sigma \oplus
+  P_\tau)\bigr),
+\]
+the sum over the permutations $\sigma$ and $\tau$ of $d$ symbols. Let $\rho = \sigma \oplus \tau$ be the permutation of
+$\{1, \dots, n\}$ that acts as $\sigma$ on the first $d$ and as $\tau$ on the last $d$ symbols. Then $J_n - (P_\sigma
+\oplus P_\tau) = P_\rho (J_n - I_n)$, since $P_\rho J_n = J_n$. Permuting the rows of $X$ by $\rho$ multiplies $\det X$ by $\sgn\rho$ and only renames
+the variables, so $c_{n-1}(P_\rho(J_n - I_n)) = (\sgn\rho)^{n-1} c_{n-1}(J_n - I_n) = \sgn\sigma \sgn\tau\,
+c_{n-1}(J_n - I_n)$, because $n - 1$ is odd. Each of the
+$(d!)^2$ terms of the sum therefore equals $c_{n-1}(J_n - I_n)$.
+\end{proof}
+
+Together with Corollary~\ref{cor:coef}, the two starting points give two formulas in the same block traces.
+
+\begin{theorem}\label{thm:even}
+For even $n = 2d$,
+\[
+\begin{aligned}
+  (-1)^{\binom n2 + d}\, n!\,(n-1)!\,\AT(n) &= \sum_{\nu_1 \le n} s_{\nu'}(1^n)\, T_\nu,\\
+  (-1)^{\binom n2 + d}\, (d!)^2\,(n-1)!\,\AT(n) &= \sum_{\nu_1 \le n-1} s_{\nu'}(1^{n-1})\, T_\nu,
+\end{aligned}
+\]
+both sums over partitions $\nu$ of $d^2$ with at most $d$ parts.
+\end{theorem}
+
+\begin{proof}
+For the first formula apply Corollary~\ref{cor:coef} with $a = b = d$, $m = n$, $e = 0$ and $\alpha = \delta = J_d$. Then
+$M = J_n$, the maps $A_\nu$ and $D_\nu$ are both $\widehat\Theta_\nu$, and $B_\nu$ and $C_\nu$ are both $\Theta_\nu$, so
+the trace is $T_\nu$. The sign is $(-1)^{d^2} = (-1)^d$, and Lemma~\ref{lem:at}(2) gives the left side. For the second
+formula take $m = n - 1$ and $e = 1$ instead. Since $m + e = n$, the maps $A_\nu$, $B_\nu$, $C_\nu$, $D_\nu$ are the same
+as before, so the traces are again $T_\nu$, while the weights become $s_{\nu'}(1^{n-1})$ and the sum runs over $\nu_1 \le
+n - 1$. Lemma~\ref{lem:jackson} and Lemma~\ref{lem:at}(1) give the left side.
+\end{proof}
+
+The second formula needs only the partitions with at most $n - 1$ columns; I used it for $n = 16$. For $n = 14$ the two formulas give a linear relation
+among the block traces that the computation satisfies (Section~\ref{sec:checks}).
+
+Finally, the block traces come in pairs. For a partition $\nu$ of $d^2$ with at most $d$ parts and $\nu_1 \le n$ let
+$\nu^c = (n - \nu_d, \dots, n - \nu_1)$ be its complement in the $d \times n$ rectangle; it is again a partition of $nd -
+d^2 = d^2$.
+
+\begin{lemma}\label{lem:complement}
+$T_{\nu^c} = T_\nu$ and $s_{(\nu^c)'}(1^n) = s_{\nu'}(1^n)$.
+\end{lemma}
+
+\begin{proof}
+Use the pairing \eqref{eq:pairing} between $S_\nu(\Q^d)$ and $S_{\nu^c}(\Q^d)$ with $k = n$. Taking the coefficient of
+$X^{J_d}$ in Lemma~\ref{lem:inverse} gives $\widehat\Theta_\nu = \Theta_{\nu^c}^\dagger$ and $\widehat\Theta_{\nu^c} =
+\Theta_\nu^\ddagger$, since adjoints are linear in the map. Hence
+\[
+  T_\nu = \Tr\bigl((\Theta_{\nu^c}^\dagger \Theta_\nu)^2\bigr) = \Tr\Bigl(\bigl((\Theta_{\nu^c}^\dagger
+  \Theta_\nu)^2\bigr)^\ddagger\Bigr) = \Tr\bigl((\Theta_\nu^\ddagger \Theta_{\nu^c})^2\bigr) = T_{\nu^c},
+\]
+using $\Tr Z^\ddagger = \Tr Z$, $(Z_1 Z_2)^\ddagger = Z_2^\ddagger Z_1^\ddagger$ and $(Y^\dagger)^\ddagger = Y$. For the
+weights, $(\nu^c)'$ is the complement of $\nu'$ in the $n \times d$ rectangle, so $S_{(\nu^c)'}(\Q^n)$ is the dual of
+$S_{\nu'}(\Q^n)$ twisted by the $d$-th power of the determinant, and the two dimensions agree.
+\end{proof}
+
+One computation therefore serves both members of a complementary pair.
+In the second formula of Theorem~\ref{thm:even} a pair can contribute only one of its members, namely when the other
+one has $n$ columns; its block trace is still needed.
+
+For $n = 6$ the partitions of $9$ with at most $3$ parts, $\nu_1 \le 6$ and nonzero fixed subspaces are $(6,3)$, which
+is its own complement, and the
+complementary pair $(5,2,2)$, $(4,4,1)$. The program gives $T_{(6,3)} = 5308416$ and $T_{(5,2,2)} = T_{(4,4,1)} = 82944$.
+The weights $s_{\nu'}(1^6)$ are $20$, $560$, $560$, and the first formula of Theorem~\ref{thm:even} gives
+$(20 \cdot 5308416 + 2 \cdot 560 \cdot 82944)/(6!\,5!) = 2304 = \AT(6)$. The second formula omits $(6,3)$, which has $6$
+columns; with the weights $s_{\nu'}(1^5) = 50$ and $70$ it gives $(50 + 70) \cdot 82944/((3!)^2\,5!) = 2304$ as well.
+
+The maps have rational entries, but the traces are integers. The proof compares the term of $\nu$ in
+Theorem~\ref{thm:trace} with a Schur polynomial and uses Gauss's lemma.
+
+\begin{lemma}\label{lem:integral}
+Every trace $\Tr(A_\nu B_\nu D_\nu C_\nu)$ in Corollary~\ref{cor:coef} is an integer. In particular the block traces
+$T_\nu$ and the traces in Proposition~\ref{prop:odd} are integers.
+\end{lemma}
+
+\begin{proof}
+Let $P_\nu = \Tr\bigl(\widehat A^{(m+e)}_\nu S_\nu(B) \widehat D^{(m+e)}_\nu S_\nu(C)\bigr)$ be the polynomial in the
+term of $\nu$ in Theorem~\ref{thm:trace}. By the proof of Corollary~\ref{cor:coef}, $\Tr(A_\nu B_\nu D_\nu C_\nu)$ is the
+coefficient of $x^M$ in $P_\nu$, so it suffices to show that $P_\nu$ has integer coefficients. For invertible $A$ and
+$D$, $P_\nu = \det(A)^{m+e}\det(D)^{m+e} s_\nu(Y)$ with $Y = D^{-1}CA^{-1}B$, because $A^{-1}BD^{-1}C$ and $Y$ have the
+same nonzero eigenvalues and $\nu$ has at most $\min(a,b)$ parts. By the Jacobi--Trudi identity
+\cite[Chapter~I, (3.5)]{Macdonald}, $s_\nu$ is a polynomial with integer coefficients in the elementary symmetric
+functions, and the $i$-th elementary symmetric function of the eigenvalues of $Y$ is a polynomial with integer
+coefficients in the entries of $Y$. The entries of $Y$ are polynomials with integer coefficients divided by
+$\det(A)\det(D)$, by Cramer's rule. Hence $P_\nu = F/(\det(A)\det(D))^s$ for some $s \ge 0$ and some polynomial $F$ with
+integer coefficients. Since $P_\nu$ is a polynomial and $\det(A)\det(D)$ is a primitive polynomial with integer
+coefficients, Gauss's lemma shows that $P_\nu$ has integer coefficients.
+\end{proof}
+
+Lemma~\ref{lem:integral} does not bound the size of a single trace. The next lemma does; it makes the reconstruction of
+single block traces from their residues unique (Section~\ref{sec:conclusion}). Write $H_\lambda$ for the product of the
+hook lengths of a partition $\lambda$, so that $f^\lambda = |\lambda|!/H_\lambda$ is the number of standard Young
+tableaux of shape $\lambda$.
+
+\begin{lemma}\label{lem:tracebound}
+In Corollary~\ref{cor:coef} let $\alpha$ and $\delta$ be $(0,1)$-matrices, and let $\kappa_a$ and $\kappa_b$ be the
+complements of $\nu$ in the $a \times (m+e)$ and the $b \times (m+e)$ rectangle. Then
+\[
+  \Tr(A_\nu B_\nu D_\nu C_\nu)^2 \le H_\nu^2\, H_{\kappa_a}\, H_{\kappa_b} .
+\]
+In particular $|T_\nu| \le H_\nu H_{\nu^c}$ for even $n$.
+\end{lemma}
+
+\begin{proof}
+Realise $S_\lambda(\mathbb R^k)$ as the image of a fixed Young symmetriser in $(\mathbb R^k)^{\otimes |\lambda|}$, with
+the inner product of the tensor power, and use orthonormal bases of these real spaces; they are also orthonormal for
+the Hermitian inner product on the complexification $S_\lambda(\mathbb C^k)$. Traces and coefficients do not depend on
+the bases. Since $(g^{\otimes d})^{\mathsf T} = (g^{\mathsf T})^{\otimes d}$
+and the images are invariant, $S_\lambda(g)^{\mathsf T} = S_\lambda(g^{\mathsf T})$ for every $k' \times k$ matrix $g$.
+The entries of the matrix $B_\nu$ are the coefficients of $u = \prod_{i,j} B_{ij}$ in the entries of $S_\nu(B)$.
+Hence, for a second $a \times b$ matrix $B'$ of variables and with the Hilbert--Schmidt norm $\|\cdot\|$,
+\[
+  \|B_\nu\|^2 = [u(B)\, u(B')] \Tr\bigl(S_\nu(B)\, S_\nu(B')^{\mathsf T}\bigr) = [u(B)\, u(B')]\, s_\nu(B B'^{\mathsf T}) .
+\]
+By the Frobenius formula $\sum_{\lambda} f^\lambda s_\lambda = p_1^{ab}$, the sum over the partitions $\lambda$ of $ab$
+\cite[Chapter~I, Section~7]{Macdonald}, and $[u(B)\, u(B')] \Tr(BB'^{\mathsf T})^{ab} = (ab)!$. All terms
+$f^\lambda \|B_\lambda\|^2$ of the resulting sum are nonnegative, so $f^\nu \|B_\nu\|^2 \le (ab)!$, that is $\|B_\nu\|^2
+\le H_\nu$. The same holds for $C_\nu$.
+
+By Lemma~\ref{lem:inverse}, $A_\nu$ is the adjoint, with respect to the pairing \eqref{eq:pairing}, of the coefficient
+of $A^\alpha$ in $S_{\kappa_a}(A)$. In the orthonormal bases let $F$ be the matrix of the pairing; the adjoint of $Y$ is
+$(F Y F^{-1})^{\mathsf T}$. For a unitary $g$ the maps $S_\nu(g)$ and $S_{\kappa_a}(g)$ are unitary, and
+\eqref{eq:pairing} shows that $F^* F$ commutes with $S_{\kappa_a}(g)$. By Schur's lemma $F^*F$ is a multiple of the
+identity, so $F$ is a multiple of an orthogonal matrix and taking adjoints preserves $\|\cdot\|$. Since $A^\alpha$ is a
+product of distinct variables, the argument for $B_\nu$ gives $\|A_\nu\|^2 \le H_{\kappa_a}$, and in the same way
+$\|D_\nu\|^2 \le H_{\kappa_b}$. Finally $|\Tr(XY)| \le \|X\|\,\|Y\|$ and $\|XY\| \le \|X\|\,\|Y\|$.
+\end{proof}
+
